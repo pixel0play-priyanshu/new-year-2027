@@ -86,3 +86,13 @@ document.getElementById("shareBtn").onclick=async()=>{
   else{await navigator.clipboard.writeText(location.href);shareBtn.textContent="Link copied ✓";
    setTimeout(()=>shareBtn.textContent="Share ↗",2000)}}catch{}};
 show(cur,false);requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add("ready")));
+
+/* Calendar tilt parallax (pointer + device tilt), reduced-motion safe */
+const cal=document.getElementById("calendar");
+if(cal&&!reduced){
+ const tilt=(x,y)=>{cal.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg) translateY(${y*-6}px)`};
+ addEventListener("pointermove",e=>{if(slugs[cur]!=="welcome")return;
+  tilt(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
+ addEventListener("deviceorientation",e=>{if(slugs[cur]!=="welcome"||e.gamma==null)return;
+  tilt(Math.max(-.5,Math.min(.5,e.gamma/60)),Math.max(-.5,Math.min(.5,(e.beta-45)/60)))},{passive:true});
+}
