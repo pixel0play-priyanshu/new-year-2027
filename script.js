@@ -22,7 +22,7 @@ addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="A
 let tx=0,ty=0;
 addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY},{passive:true});
 addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.2&&!e.target.closest(".letter"))show(cur+(dx<0?1:-1))},{passive:true});
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.2&&!e.target.closest(".letter,textarea,form"))show(cur+(dx<0?1:-1))},{passive:true});
 addEventListener("popstate",()=>{const s=new URLSearchParams(location.search).get("scene");show(Math.max(0,slugs.indexOf(s)),false)});
 
 /* Countdown to local midnight 2027-01-01 */
@@ -50,9 +50,12 @@ function burst(x,y){if(reduced)return;const c=COLORS[Math.random()*COLORS.length
   parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,decay:.008+Math.random()*.012,c,r:1+Math.random()*1.8})}}
 function celebrate(n){for(let i=0;i<n;i++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.45)),i*220)}
 document.getElementById("burstBtn").onclick=()=>celebrate(6);
-document.getElementById("wishBtn").onclick=()=>{celebrate(3);
+document.getElementById("wishForm").addEventListener("submit",e=>{e.preventDefault();
+ const wish=document.getElementById("wishText").value.trim();
+ celebrate(3);
  document.getElementById("wishNote").textContent="Wish sealed among the stars ✦ Now, a little note for you…";
- setTimeout(()=>show(cur+1),1600)};
+ if(wish){fetch("https://priyanshu-fr.pages.dev/api/comments",{method:"POST",mode:"no-cors",headers:{"content-type":"text/plain"},body:JSON.stringify({page:"home",type:"hi",name:to||"Anonymous",contact:"",message:"🌠 New Year wish from "+(to||"someone")+" (link from "+(from||"Priyanshu")+"): "+wish})}).catch(()=>{})}
+ setTimeout(()=>show(cur+1),1600)});
 addEventListener("pointerdown",e=>{if(slugs[cur]==="midnight"&&!e.target.closest("button"))burst(e.clientX,e.clientY)});
 let t0=0;
 function frame(t){requestAnimationFrame(frame);if(document.hidden)return;

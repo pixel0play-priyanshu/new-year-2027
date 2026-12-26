@@ -27,7 +27,7 @@
   <div class="counter" aria-live="polite"><span id="cur">01</span><i></i><span>06</span><small>Scenes</small></div>
 
   <section class="slide active" data-scene="welcome" aria-label="Welcome">
-    <div class="art" aria-hidden="true"><div class="moon"></div><div class="orb">2027</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span></div>
+    <div class="art cal-art" aria-hidden="true"><div class="moon"></div><div class="calendar"><div class="cal-page cal-back"></div><div class="cal-page cal-front"><div class="cal-rings"><i></i><i></i><i></i><i></i></div><div class="cal-head">December</div><div class="cal-day">31</div><div class="cal-sub">2026 · last page</div></div><div class="cal-page cal-next"><div class="cal-head gold">January</div><div class="cal-day gold">1</div><div class="cal-sub">2027 ✨</div></div></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span></div>
     <div class="copy"><p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
       <h1>Hey, <em class="toName">you</em>.</h1>
       <p class="lead">Before the year turns, I made a little corner of the internet to send some midnight magic your way.</p>
@@ -51,8 +51,11 @@
     <div class="art" aria-hidden="true"><div class="wish-orb">✦</div><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i></div>
     <div class="copy"><p class="eyebrow">BEFORE THE CLOCK STRIKES TWELVE</p>
       <h2>Make a wish<span class="dot">.</span></h2>
-      <p class="message">Close your eyes for a second. Think of the one thing you quietly hope 2027 brings you. Hold it gently — then tap the star.</p>
-      <button class="primary" id="wishBtn">I made my wish ✦</button>
+      <p class="message">Close your eyes for a second. Think of the one thing you quietly hope 2027 brings you — then whisper it here.</p>
+      <form id="wishForm" class="wish-box"><label class="sr-only" for="wishText">Your wish for 2027</label>
+      <textarea id="wishText" rows="3" maxlength="500" placeholder="Dear 2027, I wish…"></textarea>
+      <p class="wish-privacy">your wish is never saved, only god reads it… ✦</p>
+      <button class="primary" id="wishBtn" type="submit">Send my wish to the stars ✦</button></form>
       <p class="wish-note" id="wishNote" aria-live="polite"></p></div>
   </section>
 
