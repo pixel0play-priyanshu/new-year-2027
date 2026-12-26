@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b1a">
+<title>Happy New Year 2027 — A Little Midnight Magic</title>
+<meta name="description" content="A personalised New Year 2027 greeting with countdown, fireworks and a wish made just for you.">
+<meta property="og:title" content="Happy New Year 2027 ✨"><meta property="og:description" content="Someone made a little midnight magic for you. Open your personalised greeting.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><style>body:not(.ready) .slide{transition:none}</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="aurora a1" aria-hidden="true"></div><div class="aurora a2" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<header>
+  <div class="brand"><span aria-hidden="true">✦</span><div><strong>a little midnight magic</strong><small>An interactive New Year greeting</small></div></div>
+  <div class="actions">
+    <button id="shareBtn" class="pill-btn" aria-label="Share this greeting">Share ↗</button>
+    <button id="musicToggle" class="pill-btn" aria-label="Play music"><span aria-hidden="true">♫</span> <span id="musicLabel">Play music</span></button>
+  </div>
+</header>
+<main id="stage">
+  <div class="counter" aria-live="polite"><span id="cur">01</span><i></i><span>06</span><small>Scenes</small></div>
+
+  <section class="slide active" data-scene="welcome" aria-label="Welcome">
+    <div class="art" aria-hidden="true"><div class="moon"></div><div class="orb">2027</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span></div>
+    <div class="copy"><p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+      <h1>Hey, <em class="toName">you</em>.</h1>
+      <p class="lead">Before the year turns, I made a little corner of the internet to send some midnight magic your way.</p>
+      <button class="primary next">Step into 2027 <span aria-hidden="true">↗</span></button></div>
+  </section>
+
+  <section class="slide" data-scene="countdown" aria-label="Countdown to 2027">
+    <div class="copy wide"><p class="eyebrow">COUNTING DOWN TO MIDNIGHT</p>
+      <h2 id="countTitle">Almost there<span class="dot">.</span></h2>
+      <div class="countdown" role="timer" aria-label="Time until New Year 2027">
+        <div><strong id="cdD">--</strong><small>Days</small></div><span>:</span>
+        <div><strong id="cdH">--</strong><small>Hours</small></div><span>:</span>
+        <div><strong id="cdM">--</strong><small>Minutes</small></div><span>:</span>
+        <div><strong id="cdS">--</strong><small>Seconds</small></div>
+      </div>
+      <p class="message" id="countMsg">Every second is carrying us closer to a brand-new chapter.</p>
+      <button class="text-btn next">Make a wish first <span aria-hidden="true">→</span></button></div>
+  </section>
+
+  <section class="slide" data-scene="wish" aria-label="Make a wish">
+    <div class="art" aria-hidden="true"><div class="wish-orb">✦</div><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i></div>
+    <div class="copy"><p class="eyebrow">BEFORE THE CLOCK STRIKES TWELVE</p>
+      <h2>Make a wish<span class="dot">.</span></h2>
+      <p class="message">Close your eyes for a second. Think of the one thing you quietly hope 2027 brings you. Hold it gently — then tap the star.</p>
+      <button class="primary" id="wishBtn">I made my wish ✦</button>
+      <p class="wish-note" id="wishNote" aria-live="polite"></p></div>
+  </section>
+
+  <section class="slide" data-scene="letter" aria-label="A note for the new year">
+    <div class="copy wide"><p class="eyebrow">A LITTLE NOTE FOR YOU</p>
+      <h2>Dear <em class="toName">you</em><span class="dot">,</span></h2>
+      <div class="letter" tabindex="0" role="region" aria-label="Scrollable New Year letter">
+        <p>Another year is ending, and somehow, through all its chaos and quiet moments, I'm glad our paths crossed.</p>
+        <p>Thank you for the conversations that went nowhere and everywhere, the jokes that made no sense to anyone else, and the ordinary days you made a little less ordinary.</p>
+        <p>For 2027, I hope life is gentle with you and generous with happiness. I hope you find people who understand you, opportunities that excite you, and courage on the days that feel heavy.</p>
+        <p>I hope you never have to become someone else to be accepted. I hope the things you quietly wish for find their way to you.</p>
+        <p>Here's to the memories we've made, and the wonderfully random moments still waiting for us.</p>
+        <p>Happy New Year, you wonderful human. Keep being you. ❤️</p>
+      </div>
+      <p class="signature">With warm wishes,<br><strong class="fromName">Priyanshu</strong></p>
+      <button class="text-btn next">Now, the fireworks <span aria-hidden="true">→</span></button></div>
+  </section>
+
+  <section class="slide" data-scene="midnight" aria-label="Happy New Year">
+    <div class="copy wide"><p class="eyebrow">THE CLOCK STRIKES TWELVE</p>
+      <h2 class="big">Happy New Year<br><em>2027</em><span class="dot">.</span></h2>
+      <p class="message">Fresh beginnings, beautiful surprises, and days that give you every reason to smile. Tap anywhere — the sky is yours tonight.</p>
+      <button class="primary" id="burstBtn">Light up the sky ✦</button>
+      <button class="text-btn next">One last wish <span aria-hidden="true">→</span></button></div>
+  </section>
+
+  <section class="slide" data-scene="finale" aria-label="Final wish">
+    <div class="art" aria-hidden="true"><div class="orb small">✦</div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span></div>
+    <div class="copy"><p class="eyebrow">A LITTLE WISH, FROM ME TO YOU</p>
+      <h2>Keep shining<span class="dot">.</span></h2>
+      <p class="message">Take care of yourself, keep that beautiful spirit alive, and never stop looking forward to the little wonders life has waiting for you in 2027.</p>
+      <p class="signature">With warm wishes,<br><strong><span class="fromName">Priyanshu</span> ♡</strong></p>
+      <button class="primary" id="replayBtn">Experience it again ↻</button></div>
+  </section>
+
+  <nav aria-label="Scene navigation">
+    <button id="prevBtn" aria-label="Previous scene" disabled>←</button>
+    <button id="nextBtn" aria-label="Next scene">→</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</main>
+<footer><span>Made with a little extra magic</span><i aria-hidden="true"></i><span class="fromName">Priyanshu</span></footer>
+<div class="made-by" aria-label="Made by Priyanshu">made by Priyanshu</div>
+<audio id="bgMusic" src="assets/music-placeholder.mp3" preload="none" loop></audio>
+<script src="script.js" defer></script>
+</body></html>
