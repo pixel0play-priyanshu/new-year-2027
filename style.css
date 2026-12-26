@@ -205,3 +205,30 @@ nav button{width:40px;height:40px;font-size:16px}
 [data-scene="countdown"],[data-scene="wish"]{inset:var(--top) 22px var(--bot)}
 @media(max-width:640px){:root{--gutter:18px}nav{bottom:max(78px,calc(env(safe-area-inset-bottom) + 66px));padding:0 12px}nav button{width:38px;height:38px}[data-scene="countdown"],[data-scene="wish"]{inset:var(--top) 18px var(--bot)}}
 @media(max-height:560px){nav{bottom:52px}}
+
+/* ===== v8: wish scene fits short viewports (browser chrome) — button always above fold ===== */
+[data-scene="wish"]{inset:clamp(56px,9svh,76px) 18px clamp(64px,10svh,84px);gap:4px;align-content:center}
+[data-scene="wish"] .art{width:min(96px,28vw,15svh);margin:0 auto}
+[data-scene="wish"] .wish-orb{font-size:22px}
+[data-scene="wish"] .copy{gap:7px}
+[data-scene="wish"] .eyebrow{font-size:9px;letter-spacing:.24em}
+[data-scene="wish"] h2{font-size:clamp(28px,8vw,44px);line-height:1.05}
+[data-scene="wish"] .message{font-size:13px;line-height:1.4;max-width:38ch}
+.wish-box{gap:7px}
+.wish-box textarea{height:54px;min-height:54px;padding:10px 14px;font-size:14px}
+.wish-privacy{font-size:11.5px}
+#wishBtn{padding:12px 22px;font-size:15px;position:relative;z-index:6}
+[data-scene="wish"] .wish-note{display:none}
+[data-scene="wish"] .wish-note:not(:empty){display:block}
+@media(max-height:700px){
+ [data-scene="wish"] .art{width:min(72px,22vw,12svh)}
+ [data-scene="wish"] h2{font-size:28px}
+ [data-scene="wish"] .message{font-size:12.5px;line-height:1.35}
+ .wish-box textarea{height:48px;min-height:48px}
+ #wishBtn{padding:11px 20px;font-size:14px}
+}
+@media(max-height:560px){
+ [data-scene="wish"]{flex-direction:column}
+ [data-scene="wish"] .art{display:none}
+ [data-scene="wish"] .copy{max-width:100%}
+}
