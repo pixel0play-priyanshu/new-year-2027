@@ -144,3 +144,25 @@ nav button{width:var(--nav);height:var(--nav);flex:none}
 @media(min-width:1600px){.copy{max-width:760px}h1,h2{font-size:84px}.lead,.message{font-size:20px}}
 
 @media(max-height:560px){.counter{display:none}}
+
+/* ===== v4: no fade ghosting + countdown fits every width ===== */
+/* Calendar: clean flip, no crossfade/opacity, no mirrored backside text */
+.cal-front{backface-visibility:hidden;-webkit-backface-visibility:hidden;opacity:1;animation:calFlipClean 7s ease-in-out infinite}
+@keyframes calFlipClean{0%,55%{transform:rotateX(0)}72%,90%{transform:rotateX(-180deg)}100%{transform:rotateX(0)}}
+.cal-page{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* No horizontal overflow anywhere */
+html,body{max-width:100%;overflow-x:hidden}
+.slide,.copy,.copy.wide{min-width:0;max-width:100%}
+.copy>*{max-width:100%}
+.eyebrow{white-space:normal;overflow-wrap:break-word;letter-spacing:clamp(.12em,1.2vw,.26em);line-height:1.5;padding:0 4px}
+.lead,.message{overflow-wrap:break-word}
+/* Countdown: fluid grid, 4 units always fit */
+.countdown{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:clamp(3px,1.6vw,14px);width:100%;max-width:min(640px,100%)}
+.countdown div{min-width:0;width:100%;padding:clamp(10px,2.4svh,18px) clamp(2px,1vw,10px);overflow:hidden}
+.countdown strong{font-size:clamp(20px,7.5vw,54px);white-space:nowrap}
+.countdown small{display:block;font-size:clamp(7px,2.2vw,10px);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.countdown>span{font-size:clamp(16px,5vw,34px);padding-top:clamp(10px,2.4svh,18px);line-height:1.2}
+/* Give countdown scene more usable width on phones (nav still at edges) */
+@media(max-width:640px){[data-scene="countdown"]{inset:var(--top) 54px var(--bot)}}
+@media(max-width:380px){[data-scene="countdown"]{inset:var(--top) 50px var(--bot)}.countdown{gap:2px}.countdown div{border-radius:14px;padding:10px 1px}.countdown strong{font-size:clamp(18px,7vw,26px)}.countdown small{font-size:6.5px;letter-spacing:.04em}}
+@media(max-height:560px){.countdown strong{font-size:clamp(18px,8svh,40px)}}
