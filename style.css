@@ -181,3 +181,19 @@ html,body{max-width:100%;overflow-x:hidden}
 .countdown small{font-weight:600;letter-spacing:.14em}
 .countdown>span{font-weight:700;padding-top:clamp(6px,1.4svh,12px)}
 @media(max-width:380px){.countdown{max-width:min(300px,100%)}.countdown strong{font-size:clamp(22px,7.5vw,28px)}}
+
+/* ===== v7: wish scene centred, send button always visible ===== */
+[data-scene="wish"]{inset:var(--top) var(--gutter) var(--bot);align-content:center;justify-items:center;gap:clamp(2px,1svh,8px)}
+[data-scene="wish"] .art{width:min(170px,46vw,21svh);margin:0 auto}
+[data-scene="wish"] .wish-orb{font-size:30px}
+[data-scene="wish"] .copy{margin-inline:auto;align-items:center;text-align:center;gap:clamp(6px,1.6svh,12px);width:100%}
+[data-scene="wish"] h2{font-size:clamp(32px,9vw,56px)}
+[data-scene="wish"] .message{font-size:clamp(13px,3.6vw,17px);line-height:1.45;max-width:42ch}
+.wish-box{width:min(440px,100%);margin-inline:auto;gap:8px;justify-items:center}
+.wish-box textarea{height:clamp(64px,13svh,96px);min-height:64px;padding:12px 16px;line-height:1.45}
+.wish-privacy{font-size:clamp(11px,3.2vw,13px);line-height:1.35;text-align:center;max-width:100%}
+#wishBtn{display:block;margin-inline:auto;padding:13px 24px;max-width:100%;white-space:normal;text-align:center}
+[data-scene="wish"] .wish-note{min-height:0;font-size:13px;line-height:1.35}
+@media(max-width:380px){[data-scene="wish"] .art{width:min(130px,42vw,18svh)}[data-scene="wish"] h2{font-size:32px}.wish-box textarea{height:60px;min-height:60px}#wishBtn{padding:11px 18px;font-size:14px}}
+@media(max-height:700px){[data-scene="wish"] .art{width:min(120px,38vw,16svh)}[data-scene="wish"] .message{font-size:13px}}
+@media(max-height:560px){[data-scene="wish"]{flex-direction:row;gap:3vw}[data-scene="wish"] .art{width:min(150px,26vw,44svh)}[data-scene="wish"] .copy{max-width:56vw}.wish-box textarea{height:52px;min-height:52px}}
