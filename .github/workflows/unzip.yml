@@ -1,0 +1,27 @@
+name: Unzip publish bundle
+on:
+  push:
+    paths: ["new-year-publish.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract bundle to repo root
+        run: |
+          set -e
+          mkdir -p /tmp/bundle
+          unzip -o new-year-publish.zip -d /tmp/bundle
+          if [ ! -f /tmp/bundle/index.html ]; then d=$(dirname "$(find /tmp/bundle -name index.html | head -n 1)"); mkdir -p /tmp/b2; cp -a "$d/." /tmp/b2/; rm -rf /tmp/bundle; mv /tmp/b2 /tmp/bundle; fi
+          cp -a /tmp/bundle/. .
+          rm -f new-year-publish.zip
+          ls -la
+          ls -la assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish New Year 2027 site files"
+          git push
