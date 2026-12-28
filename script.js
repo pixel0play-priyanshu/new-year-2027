@@ -70,11 +70,21 @@ function frame(t){requestAnimationFrame(frame);if(document.hidden)return;
  ctx.globalAlpha=1}
 requestAnimationFrame(frame);
 
-/* Music: gesture-first, honest state */
+/* Music: try autoplay, else start on first interaction; manual pause wins */
 const music=document.getElementById("bgMusic");music.volume=.4;
 const mBtn=document.getElementById("musicToggle"),mLabel=document.getElementById("musicLabel");
-mBtn.onclick=async()=>{if(!music.paused){music.pause();return}
- try{await music.play()}catch{mLabel.textContent="Tap for music"}};
+let userPaused=false;
+const startEvents=["pointerdown","touchstart","click","keydown"];
+function stopAutoStart(){startEvents.forEach(t=>removeEventListener(t,autoStart,true))}
+async function autoStart(e){
+ if(userPaused||!music.paused){stopAutoStart();return}
+ if(e&&e.target&&e.target.closest&&e.target.closest("#musicToggle"))return;
+ try{await music.play();stopAutoStart()}catch{/* stay armed for next interaction */}}
+startEvents.forEach(t=>addEventListener(t,autoStart,true));
+music.play().then(stopAutoStart).catch(()=>{/* autoplay blocked: first interaction will start it */});
+mBtn.onclick=async()=>{if(!music.paused){userPaused=true;stopAutoStart();music.pause();return}
+ userPaused=false;
+ try{await music.play();stopAutoStart()}catch{mLabel.textContent="Tap for music"}};
 music.addEventListener("play",()=>{mLabel.textContent="Music on";mBtn.setAttribute("aria-label","Pause music")});
 music.addEventListener("pause",()=>{mLabel.textContent="Play music";mBtn.setAttribute("aria-label","Play music")});
 music.addEventListener("error",()=>{mLabel.textContent="Song unavailable";mBtn.disabled=true},true);
