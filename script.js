@@ -18,7 +18,7 @@ function show(i,push=true){cur=Math.min(slides.length-1,Math.max(0,i));
 document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>show(cur+1)));
 prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);
 document.getElementById("replayBtn").onclick=()=>show(0);
-addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("textarea,input,form"))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
 let tx=0,ty=0;
 addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY},{passive:true});
 addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;

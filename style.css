@@ -232,3 +232,39 @@ nav button{width:40px;height:40px;font-size:16px}
  [data-scene="wish"] .art{display:none}
  [data-scene="wish"] .copy{max-width:100%}
 }
+
+/* ===== v9: desktop / tablet stage (ambient full-bleed, narrative centred) ===== */
+@media(min-width:641px){
+ header{padding-inline:clamp(24px,4vw,56px)}
+ .counter{left:clamp(24px,3vw,44px)}
+ nav{padding-inline:clamp(24px,3vw,44px);bottom:max(96px,calc(env(safe-area-inset-bottom) + 84px))}
+ nav button{width:52px;height:52px;font-size:20px}
+ .copy{max-width:min(680px,100%)}.copy.wide{max-width:min(860px,100%)}
+ h1,h2{font-size:clamp(52px,6vw,84px)}h2.big{font-size:clamp(64px,8vw,118px)}
+ .lead,.message{font-size:clamp(17px,1.6vw,20px);max-width:56ch}
+ .eyebrow{font-size:12px}
+ .art{width:min(360px,44vw,44svh)}.cal-art{width:min(400px,46vw,48svh)}
+ .countdown{max-width:min(720px,100%);gap:clamp(8px,2vw,24px)}
+ .countdown strong{font-size:clamp(48px,6vw,84px)}.countdown small{font-size:11px}
+ .countdown>span{font-size:clamp(28px,3.6vw,48px);padding-top:clamp(14px,2svh,24px)}
+ .letter{max-width:68ch;margin-inline:auto;padding:clamp(26px,3.4vw,40px);font-size:17.5px;max-height:min(52svh,560px)}
+ [data-scene="wish"] .art{width:min(190px,30vw,26svh)}
+ [data-scene="wish"] h2{font-size:clamp(48px,5.4vw,68px)}
+ [data-scene="wish"] .message{font-size:17px;max-width:48ch}
+ .wish-box{width:min(540px,100%)}.wish-box textarea{height:92px;min-height:92px;font-size:16px;padding:16px 20px}
+ .wish-privacy{font-size:14px}#wishBtn{padding:15px 32px;font-size:16px}
+ .primary{padding:17px 34px;font-size:16px}.text-btn{font-size:16px}
+ .brand strong{font-size:19px}.pill-btn{padding:11px 18px;font-size:14px}
+ footer{font-size:12px}.made-by{font-size:17px}
+}
+@media(min-width:1024px) and (min-height:640px){
+ [data-scene="welcome"],[data-scene="finale"]{grid-template-columns:auto minmax(0,560px);column-gap:clamp(40px,6vw,96px);justify-content:center;text-align:left}
+ [data-scene="welcome"] .copy,[data-scene="finale"] .copy{align-items:flex-start;text-align:left}
+ [data-scene="welcome"] .art,[data-scene="finale"] .art{width:min(440px,38vw,56svh)}
+ [data-scene="finale"] .art{width:min(380px,34vw,50svh)}
+}
+@media(min-width:1600px){
+ .copy{max-width:min(740px,100%)}.copy.wide{max-width:min(920px,100%)}
+ h1,h2{font-size:92px}.lead,.message{font-size:21px}
+ [data-scene="welcome"] .art{width:min(500px,36vw,58svh)}
+}
